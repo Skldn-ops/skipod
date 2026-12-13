@@ -1,0 +1,7 @@
+N=2050 threads=8
+iterations=100 eps=1.258876980437e-08
+S=5.757263305475e+05
+
+
+time=13.178885708 s
+exit_code=0

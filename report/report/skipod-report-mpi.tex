@@ -1,0 +1,380 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{type1ec}
+% Кодировка и русский язык
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+% Шрифты
+%\usepackage{tempora}
+\usepackage{graphicx,booktabs,amsmath}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+%\pagestyle{empty}
+\pagestyle{plain}
+\usepackage{xcolor}
+\definecolor{codeorange}{RGB}{255, 140, 0}
+\definecolor{codebg}{rgb}{0.95, 0.95, 0.95}
+\makeatletter
+\def\AF@Color{0 0 1}  % Синий (RGB)
+\makeatother
+\usepackage{tocloft}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{cmap}
+\usepackage{caption}
+
+\lstset{
+	language=C,          % Язык кода
+	basicstyle=\ttfamily\small, % Моноширинный шрифт
+	keywordstyle=\color{codeorange}\bfseries,
+	numbers=left,             % Нумерация строк слева
+	numberstyle=\tiny,
+	breaklines=true,          % Перенос длинных строк
+	showstringspaces=false,
+	frame=single,              % Рамка
+	backgroundcolor=\color{codebg},
+	tabsize=4
+}
+
+\lstdefinestyle{appendixcode}{
+	language=C,
+	basicstyle=\ttfamily\fontsize{7.5}{8.5}\selectfont,
+	keywordstyle=\color{codeorange!70!black}\bfseries,
+	commentstyle=\color{black!55},
+	stringstyle=\color{black!75},
+	numbers=left, numberstyle=\fontsize{6}{7}\selectfont\color{black!50},
+	numbersep=6pt, stepnumber=1, firstnumber=1,
+	breaklines=true, breakatwhitespace=false,
+	columns=fullflexible, keepspaces=true, showstringspaces=false,
+	tabsize=4, frame=single, rulecolor=\color{black!20},
+	backgroundcolor=\color{black!2}, framerule=0.3pt, framesep=3pt,
+	xleftmargin=16pt, xrightmargin=3pt,
+	aboveskip=4pt, belowskip=6pt
+}
+
+% Настройка полей
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% Отключение нумерации страниц на титуле
+\pagenumbering{gobble}
+
+\begin{document}
+	
+	% =================== ТИТУЛЬНЫЙ ЛИСТ ===================
+	\begin{titlepage}
+		\centering
+		\vspace*{\fill}
+		
+		{\Huge\bfseries Исследование MPI оптимизаций на примере задачи релаксации матрицы размера $N \times N$}
+		
+		\vspace{1.0cm}
+		
+		{\Large Тимофей Семисоха 328 группа}
+		
+		\vspace*{\fill}
+	\end{titlepage}
+	
+	\tableofcontents
+	\pagenumbering{arabic}
+	\setcounter{page}{2}
+	
+	\newpage
+	
+	\section{Описание реализованного алгоритма}
+	Реализован итерационный алгоритм релаксации
+	матрицы $A$ размера $N\times N$. Сначала вычисляются начальные
+	значения $A$, вспомогательная матрица $F$ и коэффициенты
+	релаксации $\Omega$. На каждой итерации внутренние элементы
+	обновляются на месте:
+	\[
+	A_{i,j}^{\mathrm{new}}
+	=(1-\Omega_{i,j})A_{i,j}^{\mathrm{old}}+\Omega_{i,j}b_{i,j},
+	\]
+	где $b_{i,j}$ вычисляется по четырём соседним элементам,
+	нелинейным добавкам и значению $F_{i,j}$.
+	Граничные элементы остаются неизменными. Порядок вычислений
+	обеспечивает использование уже обновлённых значений
+	$A_{i+1,j}$ и $A_{i,j-1}$, а для $A_{i-1,j}$ и $A_{i,j+1}$ -
+	значений предыдущей итерации.
+	
+	После каждого прохода определяется максимальное изменение
+	элемента $\varepsilon=\max_{i,j}|A_{i,j}^{\mathrm{new}}
+	-A_{i,j}^{\mathrm{old}}|$.
+	Расчёт завершается при $\varepsilon<10^{-8}$ или достижении
+	заданного числа итераций.
+	Для проверки результата вычисляется контрольная сумма.
+	
+	\textbf{MPI: распределение между процессами.}
+	Матрица делится между процессами на непрерывные полосы строк
+	примерно одинакового размера. Каждый процесс хранит свою
+	полосу и дополнительные строки для данных соседей.
+	В начале итерации через \texttt{MPI\_Sendrecv} передаются
+	необходимые граничные значения предыдущей итерации.
+	Далее столбцы обрабатываются порциями до 16:
+	процесс получает обновлённые данные от предшественника,
+	вычисляет свою часть и передаёт результат следующему процессу.
+	Такой конвейер позволяет процессам
+	одновременно обрабатывать разные порции.
+	Глобальное значение $\varepsilon$ определяется операцией
+	\texttt{MPI\_Allreduce} с \texttt{MPI\_MAX}.
+	После расчёта матрица собирается на процессе 0
+	через \texttt{MPI\_Gatherv} для вычисления контрольной суммы.
+	
+	
+	
+	\section{Исследование эффективности полученных параллельных программ на суперкомпьютере Polus}
+	\subsection{Сравнение реализаций на Polus}
+	
+	Ниже приведены сравнения различных реализаций - \texttt{seq} (исходная без лишних действий) и \texttt{mpi} при использовании оптимизаций \textbf{O0, O2, O3, Ofast}. Исследование проводилось при $N = 66$ на одном ядре. 
+	
+	\begin{center}
+		\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{execution_times-mpi.png}
+		
+		\includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{relative_to_seq-mpi.png}
+		
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{lrrr}
+			\toprule
+			& \multicolumn{2}{c}{Усредненное время решения, с} & \multicolumn{1}{c}{$T_{seq}/T_{variant}$}\\
+			Опция & $T_{seq}$ & $T_{MPI}$ & $T_{seq}/T_{MPI}$\\
+			\midrule
+			\texttt{-O0} & 0.084373 & 0.064693 & 1.304\\
+			\texttt{-O2} & 0.058066 & 0.060167 & 0.965\\
+			\texttt{-O3} & 0.058087 & 0.022897 & 2.537\\
+			\texttt{-Ofast} & 0.055527 & 0.026241 & 2.116\\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+		
+	\newpage
+	{\Large\bfseries Влияние оптимизаций компилятора}
+	
+	Для каждой реализации был рассчитан коэффициент ускорения как отношение исходного времени выполнения (без оптимизаций) ко времени выполнения той же программы, но с опциями компилятора.
+	
+	\begin{center}
+		\includegraphics[width=\linewidth]{optimization_speedup-mpi.png}
+		
+		\vspace{0.5cm}
+		
+		\begin{minipage}{0.75\linewidth}
+			\captionof*{table}{Коэффициенты ускорения}
+			\centering
+			\begin{tabular}{lrrrr}
+				\toprule
+				Версия & \texttt{-O0} & \texttt{-O2} & \texttt{-O3} & \texttt{-Ofast}\\
+				\midrule
+				seq  & 1.000 & 1.453 & 1.453 & 1.519\\
+				MPI  & 1.000 & 1.075 & 2.825 & 2.465\\
+				\bottomrule
+			\end{tabular}
+		\end{minipage}
+	\end{center}
+		
+	\newpage
+		
+	\section{Исследование масштабируемости параллельных программ}
+	Ниже указано усредненное время выполнения программ за \texttt{5 запусков} с O3 оптимизациями компилятора.
+	\subsection{Параллельная версия программы с использованием технологии MPI}
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=10.5cm,keepaspectratio]{mpi_3d-mpi.pdf}
+
+    График зависимости времени выполнения параллельной программы от числа используемых ядер для различного объёма входных данных \textbf{(MPI)}.
+\end{center}
+\vspace{-5mm}
+\begin{center}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{rrrrrrrrrrrr}
+        \toprule
+        & \multicolumn{8}{c}{Время решения $T(N,p)$, с} & \multicolumn{3}{c}{Ускорение}\\
+        $N$ & $p=1$ & $p=2$ & $p=4$ & $p=8$ & $p=16$ & $p=32$ & $p=64$ & $p=128$ & $S_{32}$ & $S_{64}$ & $S_{128}$\\
+        \midrule
+        66 & 0.02288 & 0.01503 & 0.01367 & 0.01058 & 0.01535 & 0.02170 & 0.03680 & --- & 1.05 & 0.62 & ---\\
+        1026 & 6.419 & 2.800 & 1.701 & 0.938 & 0.611 & 0.501 & 0.486 & 0.572 & 12.82 & 13.21 & 11.22\\
+        2050 & 25.897 & 11.156 & 6.879 & 3.129 & 2.166 & 1.276 & 0.912 & 0.846 & 20.30 & 28.40 & 30.61\\
+        3074 & 53.119 & 24.957 & 15.245 & 6.912 & 4.589 & 3.063 & 1.982 & 1.624 & 17.34 & 26.80 & 32.71\\
+        \bottomrule
+    \end{tabular}}
+\end{center}
+\vspace{-3mm}
+Здесь $S_p=T(N,1)/T(N,p)$. \textbf{p = число ядер}.
+
+
+	\newpage
+	
+	
+	\section{Исходный код программы}
+	\begingroup
+	\setlength{\parskip}{2pt}
+	\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+	\subsection{MPI: распределение между процессами}
+	\begin{lstlisting}[style=appendixcode]
+		#include <mpi.h>
+		#include <math.h>
+		#include <stdio.h>
+		#include <stdlib.h>
+		#include <limits.h>
+		
+		// N = 66, 1026, 2050, 3074
+		#ifndef N
+		#define N (2*2*2*2*2*2+2)
+		#endif
+		
+		#ifndef ITMAX
+		#define ITMAX 100
+		#endif
+		
+		#ifndef CHUNK
+		#define CHUNK 16
+		#endif
+		
+		#define MAX(a,b) ((a)>(b)?(a):(b))
+		
+		static int rank_id, processes, lo, rows, prev, next;
+		static double (*A)[N], (*F)[N], (*Omega)[N];
+		
+		static void *allocate(size_t count, size_t size)
+		{
+			void *p = calloc(count, size);
+			if (!p) { fprintf(stderr, "rank %d: allocation failed\n", rank_id); MPI_Abort(MPI_COMM_WORLD, 2); }
+			return p;
+		}
+		
+		static void initialize(void)
+		{
+			for (int first=0; first<N; first+=CHUNK) {
+				int count = N-first < CHUNK ? N-first : CHUNK;
+				if (prev != MPI_PROC_NULL) {
+					MPI_Recv(&A[rows+1][first], count, MPI_DOUBLE, prev, 10, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+					MPI_Recv(&F[rows+1][first], count, MPI_DOUBLE, prev, 11, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+				}
+				for (int l=rows; l>=1; --l)
+				for (int j=first; j<first+count; ++j) {
+					int i=lo+l-1;
+					double x=(double)i/(N-1), y=(double)j/(N-1);
+					if (i>0 && j<N-1) {
+						double f=0.35+0.15*cos(x+y)*cos(x+y)+0.1*exp(-2.0*x);
+						F[l][j]=0.85*f;
+						if (i<N-1) F[l][j]+=0.08*F[l+1][j];
+						if (j>0) F[l][j]+=0.07*F[l][j-1];
+					}
+					if (i>0 && i<N-1 && j>0 && j<N-1)
+					Omega[l][j]=0.40+0.40*exp(-3.0*(x-y)*(x-y));
+					if (i==0 || j==0 || i==N-1 || j==N-1)
+					A[l][j]=0.12+0.07*sin(x+2.0*y)*sin(x+2.0*y);
+					else
+					A[l][j]=0.15*A[l+1][j]+0.10*A[l][j-1]
+					+0.75*(0.75+0.25*cos(2.0*x+y));
+				}
+				if (next != MPI_PROC_NULL) {
+					MPI_Send(&A[1][first], count, MPI_DOUBLE, next, 10, MPI_COMM_WORLD);
+					MPI_Send(&F[1][first], count, MPI_DOUBLE, next, 11, MPI_COMM_WORLD);
+				}
+			}
+		}
+		static double relax(void)
+		{
+			MPI_Sendrecv(A[rows], N, MPI_DOUBLE, prev, 20,
+			A[0], N, MPI_DOUBLE, next, 20,
+			MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+			double local=0.;
+			for (int first=1; first<N-1; first+=CHUNK) {
+				int count=N-1-first < CHUNK ? N-1-first : CHUNK;
+				if (prev != MPI_PROC_NULL)
+				MPI_Recv(&A[rows+1][first], count, MPI_DOUBLE, prev, 21, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+				for (int l=rows; l>=1; --l)
+				for (int j=first; j<first+count; ++j) {
+					int i=lo+l-1;
+					if (i==0 || i==N-1) continue;
+					double old=A[l][j];
+					double b=0.21*A[l-1][j]+0.20*A[l+1][j]
+					+0.17*A[l][j-1]+0.15*A[l][j+1]
+					+0.025*(1.0+sin(A[l+1][j]))
+					+0.020*exp(-A[l][j-1]*A[l][j-1])
+					+0.015*exp(-A[l-1][j]*A[l-1][j])+0.21*F[l][j];
+					A[l][j]=(1.0-Omega[l][j])*old+Omega[l][j]*b;
+					local=MAX(local,fabs(old-A[l][j]));
+				}
+				if (next != MPI_PROC_NULL)
+				MPI_Send(&A[1][first], count, MPI_DOUBLE, next, 21, MPI_COMM_WORLD);
+			}
+			double eps;
+			MPI_Allreduce(&local, &eps, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+			return eps;
+		}
+		int main(int argc, char **argv)
+		{
+			MPI_Init(&argc, &argv);
+			MPI_Comm_rank(MPI_COMM_WORLD, &rank_id);
+			MPI_Comm_size(MPI_COMM_WORLD, &processes);
+			if (processes>N || (size_t)N*N>INT_MAX) {
+				if (!rank_id) fprintf(stderr, "Require processes<=N and N*N<=INT_MAX (Gatherv int counts).\n");
+				MPI_Abort(MPI_COMM_WORLD, 1);
+			}
+			int begin=(int)((long long)rank_id*N/processes);
+			int end=(int)((long long)(rank_id+1)*N/processes);
+			rows=end-begin;
+			lo=N-end;
+			prev=rank_id ? rank_id-1 : MPI_PROC_NULL;
+			next=rank_id+1<processes ? rank_id+1 : MPI_PROC_NULL;
+			A=allocate((size_t)rows+2, sizeof(*A));
+			F=allocate((size_t)rows+2, sizeof(*F));
+			Omega=allocate((size_t)rows+2, sizeof(*Omega));
+			MPI_Barrier(MPI_COMM_WORLD);
+			double start=MPI_Wtime();
+			initialize();
+			
+			double eps = 0;
+			int iterations = 0;
+			for (int it=1; it<=ITMAX; ++it) {
+				eps=relax();
+				iterations = it;
+				// if (!rank_id) printf("it=%4i eps=%.12e\n", it, eps);
+				
+				if (eps<1e-8) break;
+			}
+			double elapsed=MPI_Wtime()-start, seconds;
+			MPI_Reduce(&elapsed, &seconds, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
+			
+			if (rank_id == 0) {
+				printf("iterations=%d eps=%.12e\n", iterations, eps);
+			}
+			
+			double (*full)[N]=NULL;
+			int *counts=NULL, *offsets=NULL;
+			if (!rank_id) {
+				full=allocate(N,sizeof(*full));
+				counts=allocate(processes,sizeof(int));
+				offsets=allocate(processes,sizeof(int));
+				for (int p=0; p<processes; ++p) {
+					int b=(int)((long long)p*N/processes);
+					int e=(int)((long long)(p+1)*N/processes);
+					counts[p]=(e-b)*N;
+					offsets[p]=(N-e)*N;
+				}
+			}
+			MPI_Gatherv(A[1], rows*N, MPI_DOUBLE, full, counts, offsets, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+			if (!rank_id) {
+				double s=0.;
+				for (int j=0; j<N; ++j)
+				for (int i=0; i<N; ++i)
+				s+=full[i][j]*(i+1.0)*(j+1.0)/((double)N*N);
+				printf("S=%.12e\n", s);
+				printf("\n\ntime=%.9f s\n", seconds);
+				
+			}
+			free(full); free(counts); free(offsets);
+			free(A); free(F); free(Omega);
+			MPI_Finalize();
+			return 0;
+		}
+	\end{lstlisting}
+	\endgroup
+	\end{document}
+		

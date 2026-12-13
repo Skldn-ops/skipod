@@ -1,0 +1,34 @@
+#!/bin/bash
+#BSUB -J var92_seq
+#BSUB -q short
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -x
+#BSUB -W 00:15
+#BSUB -o var92_seq.%J.out
+#BSUB -e var92_seq.%J.err
+
+START_N=66
+START_THREADS=1
+
+cd "${LS_SUBCWD:-$PWD}"
+export OMP_DYNAMIC=FALSE OMP_WAIT_POLICY=ACTIVE
+export OMP_PLACES=threads OMP_PROC_BIND=close
+unset GOMP_CPU_AFFINITY OMP_THREAD_LIMIT
+
+out="results_seq_${LSB_JOBID}"
+mkdir -p "$out"
+
+for n in 66 1026 2050 3074; do
+    if (( n < START_N )); then continue; fi
+    for t in 1; do
+        if (( n == START_N && t < START_THREADS )); then continue; fi
+        export OMP_NUM_THREADS=$t
+        echo "RUN seq N=$n threads=$t"
+        {
+            echo "N=$n threads=$t"
+            "./bin/var92_seq_N${n}"
+            echo "exit_code=$?"
+        } > "$out/N${n}_T${t}.log" 2>&1
+    done
+done

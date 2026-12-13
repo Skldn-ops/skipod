@@ -1,0 +1,8 @@
+edu-cmc-skpod26-328-14
+key-inf.txt
+edu-cmc-skpod26-328-14.pub
+archive
+report/**/*.log
+*.aux
+report/**/*.gz
+*.toc
