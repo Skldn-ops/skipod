@@ -1,0 +1,712 @@
+SEQUENTIONAL PROGRAM VERSION:
+N66_T1.log:
+N=66 threads=1
+iterations=91 eps=8.556474528909e-09
+S=5.780745945397e+02
+
+
+time=0.067851702 s
+exit_code=0
+
+
+N1026_T1.log:
+N=1026 threads=1
+iterations=100 eps=1.184124898135e-08
+S=1.440633503426e+05
+
+
+time=20.057631692 s
+exit_code=0
+
+
+N2050_T1.log:
+N=2050 threads=1
+iterations=100 eps=1.258876980437e-08
+S=5.757263305475e+05
+
+
+time=84.150350606 s
+exit_code=0
+
+
+N3074_T1.log:
+N=3074 threads=1
+iterations=100 eps=1.285983208810e-08
+S=1.294988802661e+06
+
+
+time=204.593235832 s
+exit_code=0
+
+
+MPI PROGRAM VERSION:
+N66_P1.log:
+N=66 processes=1
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.023012383 s
+exit_code=0
+
+
+N66_P2.log:
+N=66 processes=2
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.019469317 s
+exit_code=0
+
+
+N66_P3.log:
+N=66 processes=3
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.014945768 s
+exit_code=0
+
+
+N66_P4.log:
+N=66 processes=4
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.014429949 s
+exit_code=0
+
+
+N66_P5.log:
+N=66 processes=5
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.017666014 s
+exit_code=0
+
+
+N66_P6.log:
+N=66 processes=6
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.018542612 s
+exit_code=0
+
+
+N66_P7.log:
+N=66 processes=7
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.019025546 s
+exit_code=0
+
+
+N66_P8.log:
+N=66 processes=8
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.019019123 s
+exit_code=0
+
+
+N66_P9.log:
+N=66 processes=9
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.018005116 s
+exit_code=0
+
+
+N66_P10.log:
+N=66 processes=10
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.017153738 s
+exit_code=0
+
+
+N66_P20.log:
+N=66 processes=20
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.018005777 s
+exit_code=0
+
+
+N66_P40.log:
+N=66 processes=40
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.023431981 s
+exit_code=0
+
+
+N66_P60.log:
+N=66 processes=60
+iterations=91 eps=8.556474545754e-09
+S=5.780745945397e+02
+
+
+time=0.027471742 s
+exit_code=0
+
+
+N1026_P1.log:
+N=1026 processes=1
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=6.420984028 s
+exit_code=0
+
+
+N1026_P2.log:
+N=1026 processes=2
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=4.424860790 s
+exit_code=0
+
+
+N1026_P3.log:
+N=1026 processes=3
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=2.969367538 s
+exit_code=0
+
+
+N1026_P4.log:
+N=1026 processes=4
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=2.273978934 s
+exit_code=0
+
+
+N1026_P5.log:
+N=1026 processes=5
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=2.772643426 s
+exit_code=0
+
+
+N1026_P6.log:
+N=1026 processes=6
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=2.381843522 s
+exit_code=0
+
+
+N1026_P7.log:
+N=1026 processes=7
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=2.092457457 s
+exit_code=0
+
+
+N1026_P8.log:
+N=1026 processes=8
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=1.878360782 s
+exit_code=0
+
+
+N1026_P9.log:
+N=1026 processes=9
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=1.693199247 s
+exit_code=0
+
+
+N1026_P10.log:
+N=1026 processes=10
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=1.546442993 s
+exit_code=0
+
+
+N1026_P20.log:
+N=1026 processes=20
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=0.881670324 s
+exit_code=0
+
+
+N1026_P40.log:
+N=1026 processes=40
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=0.616181120 s
+exit_code=0
+
+
+N1026_P60.log:
+N=1026 processes=60
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=0.470988020 s
+exit_code=0
+
+
+N1026_P80.log:
+N=1026 processes=80
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=0.414247872 s
+exit_code=0
+
+
+N1026_P100.log:
+N=1026 processes=100
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=22.269404495 s
+exit_code=0
+
+
+N1026_P120.log:
+N=1026 processes=120
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=72.739806294 s
+exit_code=0
+
+
+N1026_P140.log:
+N=1026 processes=140
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=107.749524428 s
+exit_code=0
+
+
+N1026_P160.log:
+N=1026 processes=160
+iterations=100 eps=1.184124890682e-08
+S=1.440633503426e+05
+
+
+time=149.226726724 s
+exit_code=0
+
+
+N2050_P1.log:
+N=2050 processes=1
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=25.924393492 s
+exit_code=0
+
+
+N2050_P2.log:
+N=2050 processes=2
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=17.969278099 s
+exit_code=0
+
+
+N2050_P3.log:
+N=2050 processes=3
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=11.809439383 s
+exit_code=0
+
+
+N2050_P4.log:
+N=2050 processes=4
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=9.379832601 s
+exit_code=0
+
+
+N2050_P5.log:
+N=2050 processes=5
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=10.883605372 s
+exit_code=0
+
+
+N2050_P6.log:
+N=2050 processes=6
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=9.293823600 s
+exit_code=0
+
+
+N2050_P7.log:
+N=2050 processes=7
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=8.134085655 s
+exit_code=0
+
+
+N2050_P8.log:
+N=2050 processes=8
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=7.831963483 s
+exit_code=0
+
+
+N2050_P9.log:
+N=2050 processes=9
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=7.013125641 s
+exit_code=0
+
+
+N2050_P10.log:
+N=2050 processes=10
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=6.071393460 s
+exit_code=0
+
+
+N2050_P20.log:
+N=2050 processes=20
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=3.486275878 s
+exit_code=0
+
+
+N2050_P40.log:
+N=2050 processes=40
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=2.004069371 s
+exit_code=0
+
+
+N2050_P60.log:
+N=2050 processes=60
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=1.540180864 s
+exit_code=0
+
+
+N2050_P80.log:
+N=2050 processes=80
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=1.301111491 s
+exit_code=0
+
+
+N2050_P100.log:
+N=2050 processes=100
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=44.507203477 s
+exit_code=0
+
+
+N2050_P120.log:
+N=2050 processes=120
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=75.459668091 s
+exit_code=0
+
+
+N2050_P140.log:
+N=2050 processes=140
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=124.279764878 s
+exit_code=0
+
+
+N2050_P160.log:
+N=2050 processes=160
+iterations=100 eps=1.258876983425e-08
+S=5.757263305475e+05
+
+
+time=17.420386707 s
+exit_code=0
+
+
+N3074_P1.log:
+N=3074 processes=1
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=82.382344840 s
+exit_code=0
+
+
+N3074_P2.log:
+N=3074 processes=2
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=56.839534113 s
+exit_code=0
+
+
+N3074_P3.log:
+N=3074 processes=3
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=37.502300020 s
+exit_code=0
+
+
+N3074_P4.log:
+N=3074 processes=4
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=27.970051469 s
+exit_code=0
+
+
+N3074_P5.log:
+N=3074 processes=5
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=24.609484086 s
+exit_code=0
+
+
+N3074_P6.log:
+N=3074 processes=6
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=21.232307896 s
+exit_code=0
+
+
+N3074_P7.log:
+N=3074 processes=7
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=22.100147316 s
+exit_code=0
+
+
+N3074_P8.log:
+N=3074 processes=8
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=19.897426127 s
+exit_code=0
+
+
+N3074_P9.log:
+N=3074 processes=9
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=18.924738439 s
+exit_code=0
+
+
+N3074_P10.log:
+N=3074 processes=10
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=17.464857759 s
+exit_code=0
+
+
+N3074_P20.log:
+N=3074 processes=20
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=39.459315728 s
+exit_code=0
+
+
+N3074_P40.log:
+N=3074 processes=40
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=34.063093960 s
+exit_code=0
+
+
+N3074_P60.log:
+N=3074 processes=60
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=30.536156509 s
+exit_code=0
+
+
+N3074_P80.log:
+N=3074 processes=80
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=35.375378611 s
+exit_code=0
+
+
+N3074_P100.log:
+N=3074 processes=100
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=31.516005155 s
+exit_code=0
+
+
+N3074_P120.log:
+N=3074 processes=120
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=27.374399502 s
+exit_code=0
+
+
+N3074_P140.log:
+N=3074 processes=140
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=27.809625728 s
+exit_code=0
+
+
+N3074_P160.log:
+N=3074 processes=160
+iterations=100 eps=1.285983206309e-08
+S=1.294988802661e+06
+
+
+time=33.574769340 s
+exit_code=0
+
+
